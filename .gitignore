@@ -1,0 +1,14 @@
+# Ignore large raw NASA archive (>100 MB GitHub file limit)
+data/raw/
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# Virtual environments & OS files
+.venv/
+venv/
+.DS_Store
+Thumbs.db

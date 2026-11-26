@@ -1,0 +1,1037 @@
+{
+  "dataset_summary": {
+    "total_discharge_cycles": 636,
+    "batteries": [
+      "B0005",
+      "B0006",
+      "B0007",
+      "B0018"
+    ],
+    "rul_batteries": [
+      "B0005",
+      "B0006",
+      "B0018"
+    ],
+    "eol_threshold_ah": 1.4,
+    "nominal_capacity_ah": 2.0,
+    "feature_count": 40,
+    "features": [
+      "chg_duration_s",
+      "chg_cc_duration_s",
+      "chg_cv_duration_s",
+      "chg_cc_ratio",
+      "chg_voltage_mean",
+      "chg_current_mean",
+      "chg_temp_mean",
+      "chg_temp_max",
+      "chg_temp_rise",
+      "dis_voltage_mean",
+      "dis_voltage_std",
+      "dis_voltage_min",
+      "dis_voltage_max",
+      "dis_voltage_drop_60s",
+      "dis_voltage_slope_300s",
+      "dis_current_mean",
+      "dis_current_std",
+      "dis_temp_mean",
+      "dis_temp_std",
+      "dis_temp_max",
+      "dis_temp_rise",
+      "dis_temp_slope_300s",
+      "chg_cc_ratio_roll5_mean",
+      "chg_cc_ratio_roll5_std",
+      "chg_cc_ratio_delta5",
+      "chg_cv_duration_s_roll5_mean",
+      "chg_cv_duration_s_roll5_std",
+      "chg_cv_duration_s_delta5",
+      "dis_voltage_mean_roll5_mean",
+      "dis_voltage_mean_roll5_std",
+      "dis_voltage_mean_delta5",
+      "dis_voltage_drop_60s_roll5_mean",
+      "dis_voltage_drop_60s_roll5_std",
+      "dis_voltage_drop_60s_delta5",
+      "dis_temp_max_roll5_mean",
+      "dis_temp_max_roll5_std",
+      "dis_temp_max_delta5",
+      "dis_temp_slope_300s_roll5_mean",
+      "dis_temp_slope_300s_roll5_std",
+      "dis_temp_slope_300s_delta5"
+    ],
+    "health_labels": [
+      "Healthy",
+      "Moderate",
+      "Critical"
+    ]
+  },
+  "best_models": {
+    "soh": "Linear Regression",
+    "rul": "Linear Regression",
+    "risk": "Random Forest Classifier"
+  },
+  "time_based_validation": {
+    "description": "Chronological split: first 80% cycles -> last 20% for SOH & Risk; first 60% -> last 40% for RUL",
+    "soh": {
+      "Linear Regression": {
+        "mae": 0.6982,
+        "mse": 0.7218,
+        "rmse": 0.8496,
+        "mape_pct": 1.055,
+        "r2": 0.9582,
+        "train_r2": 0.9958
+      },
+      "Decision Tree Regressor": {
+        "mae": 2.8275,
+        "mse": 11.9074,
+        "rmse": 3.4507,
+        "mape_pct": 4.375,
+        "r2": 0.3104,
+        "train_r2": 0.9913
+      },
+      "Random Forest Regressor": {
+        "mae": 2.5521,
+        "mse": 10.1042,
+        "rmse": 3.1787,
+        "mape_pct": 3.963,
+        "r2": 0.4148,
+        "train_r2": 0.9951
+      }
+    },
+    "rul": {
+      "Linear Regression": {
+        "mae": 2.9602,
+        "mse": 21.5307,
+        "rmse": 4.6401,
+        "mape_pct": 131.401,
+        "r2": 0.2764,
+        "train_r2": 0.9891
+      },
+      "Decision Tree Regressor": {
+        "mae": 20.229,
+        "mse": 462.1989,
+        "rmse": 21.4988,
+        "mape_pct": 475.348,
+        "r2": -14.5332,
+        "train_r2": 0.9935
+      },
+      "Random Forest Regressor": {
+        "mae": 18.4263,
+        "mse": 358.3326,
+        "rmse": 18.9297,
+        "mape_pct": 381.444,
+        "r2": -11.0425,
+        "train_r2": 0.992
+      }
+    },
+    "risk": {
+      "Logistic Regression": {
+        "accuracy": 0.876,
+        "precision_macro": 0.8621,
+        "recall_macro": 0.908,
+        "f1_macro": 0.8694,
+        "f1_weighted": 0.8796,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            42,
+            0
+          ],
+          [
+            0,
+            16,
+            71
+          ]
+        ],
+        "report": {
+          "Healthy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Moderate": {
+            "precision": 0.7241379310344828,
+            "recall": 1.0,
+            "f1-score": 0.84,
+            "support": 42.0
+          },
+          "Critical": {
+            "precision": 1.0,
+            "recall": 0.8160919540229885,
+            "f1-score": 0.8987341772151899,
+            "support": 87.0
+          },
+          "accuracy": 0.875968992248062,
+          "macro avg": {
+            "precision": 0.5747126436781609,
+            "recall": 0.6053639846743295,
+            "f1-score": 0.57957805907173,
+            "support": 129.0
+          },
+          "weighted avg": {
+            "precision": 0.9101844426623898,
+            "recall": 0.875968992248062,
+            "f1-score": 0.8796114218428025,
+            "support": 129.0
+          }
+        },
+        "train_accuracy": 0.9724
+      },
+      "Decision Tree Classifier": {
+        "accuracy": 0.907,
+        "precision_macro": 0.8877,
+        "recall_macro": 0.9249,
+        "f1_macro": 0.8996,
+        "f1_weighted": 0.9091,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            41,
+            1
+          ],
+          [
+            0,
+            11,
+            76
+          ]
+        ],
+        "report": {
+          "Healthy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Moderate": {
+            "precision": 0.7884615384615384,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.8723404255319149,
+            "support": 42.0
+          },
+          "Critical": {
+            "precision": 0.987012987012987,
+            "recall": 0.8735632183908046,
+            "f1-score": 0.926829268292683,
+            "support": 87.0
+          },
+          "accuracy": 0.9069767441860465,
+          "macro avg": {
+            "precision": 0.5918248418248419,
+            "recall": 0.6165845648604269,
+            "f1-score": 0.5997232312748659,
+            "support": 129.0
+          },
+          "weighted avg": {
+            "precision": 0.9223683293450735,
+            "recall": 0.9069767441860465,
+            "f1-score": 0.9090887148356888,
+            "support": 129.0
+          }
+        },
+        "train_accuracy": 0.9803
+      },
+      "Random Forest Classifier": {
+        "accuracy": 0.9612,
+        "precision_macro": 0.9468,
+        "recall_macro": 0.9713,
+        "f1_macro": 0.9571,
+        "f1_weighted": 0.9618,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            42,
+            0
+          ],
+          [
+            0,
+            5,
+            82
+          ]
+        ],
+        "report": {
+          "Healthy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Moderate": {
+            "precision": 0.8936170212765957,
+            "recall": 1.0,
+            "f1-score": 0.9438202247191011,
+            "support": 42.0
+          },
+          "Critical": {
+            "precision": 1.0,
+            "recall": 0.9425287356321839,
+            "f1-score": 0.9704142011834319,
+            "support": 87.0
+          },
+          "accuracy": 0.9612403100775194,
+          "macro avg": {
+            "precision": 0.6312056737588653,
+            "recall": 0.6475095785440613,
+            "f1-score": 0.638078141967511,
+            "support": 129.0
+          },
+          "weighted avg": {
+            "precision": 0.9653636813458685,
+            "recall": 0.9612403100775194,
+            "f1-score": 0.9617556972183009,
+            "support": 129.0
+          }
+        },
+        "train_accuracy": 0.9941
+      }
+    }
+  },
+  "logo_validation": {
+    "description": "Leave-One-Battery-Out cross-validation across unseen battery cells",
+    "soh": {
+      "Linear Regression": {
+        "mae": 2.1325,
+        "mse": 6.8386,
+        "rmse": 2.6151,
+        "mape_pct": 2.683,
+        "r2": 0.9307
+      },
+      "Decision Tree Regressor": {
+        "mae": 4.0443,
+        "mse": 25.2222,
+        "rmse": 5.0222,
+        "mape_pct": 5.219,
+        "r2": 0.7442
+      },
+      "Random Forest Regressor": {
+        "mae": 3.8365,
+        "mse": 21.4678,
+        "rmse": 4.6333,
+        "mape_pct": 4.986,
+        "r2": 0.7823
+      }
+    },
+    "rul": {
+      "Linear Regression": {
+        "mae": 12.2826,
+        "mse": 258.4719,
+        "rmse": 16.0771,
+        "mape_pct": 59.353,
+        "r2": 0.8149
+      },
+      "Decision Tree Regressor": {
+        "mae": 17.1866,
+        "mse": 508.3288,
+        "rmse": 22.5461,
+        "mape_pct": 101.69,
+        "r2": 0.636
+      },
+      "Random Forest Regressor": {
+        "mae": 15.5803,
+        "mse": 401.529,
+        "rmse": 20.0382,
+        "mape_pct": 92.472,
+        "r2": 0.7125
+      }
+    },
+    "risk": {
+      "Logistic Regression": {
+        "accuracy": 0.6792,
+        "precision_macro": 0.6451,
+        "recall_macro": 0.6241,
+        "f1_macro": 0.6262,
+        "f1_weighted": 0.6622,
+        "confusion_matrix": [
+          [
+            266,
+            17,
+            0
+          ],
+          [
+            77,
+            107,
+            38
+          ],
+          [
+            8,
+            64,
+            59
+          ]
+        ],
+        "report": {
+          "Healthy": {
+            "precision": 0.7578347578347578,
+            "recall": 0.9399293286219081,
+            "f1-score": 0.8391167192429022,
+            "support": 283.0
+          },
+          "Moderate": {
+            "precision": 0.5691489361702128,
+            "recall": 0.481981981981982,
+            "f1-score": 0.5219512195121951,
+            "support": 222.0
+          },
+          "Critical": {
+            "precision": 0.6082474226804123,
+            "recall": 0.45038167938931295,
+            "f1-score": 0.5175438596491229,
+            "support": 131.0
+          },
+          "accuracy": 0.6792452830188679,
+          "macro avg": {
+            "precision": 0.6450770388951277,
+            "recall": 0.6240976633310676,
+            "f1-score": 0.6262039328014067,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.6611614979059084,
+            "recall": 0.6792452830188679,
+            "f1-score": 0.6621720878796914,
+            "support": 636.0
+          }
+        }
+      },
+      "Decision Tree Classifier": {
+        "accuracy": 0.7374,
+        "precision_macro": 0.7116,
+        "recall_macro": 0.6903,
+        "f1_macro": 0.6937,
+        "f1_weighted": 0.7238,
+        "confusion_matrix": [
+          [
+            275,
+            6,
+            2
+          ],
+          [
+            66,
+            122,
+            34
+          ],
+          [
+            7,
+            52,
+            72
+          ]
+        ],
+        "report": {
+          "Healthy": {
+            "precision": 0.7902298850574713,
+            "recall": 0.9717314487632509,
+            "f1-score": 0.8716323296354992,
+            "support": 283.0
+          },
+          "Moderate": {
+            "precision": 0.6777777777777778,
+            "recall": 0.5495495495495496,
+            "f1-score": 0.6069651741293532,
+            "support": 222.0
+          },
+          "Critical": {
+            "precision": 0.6666666666666666,
+            "recall": 0.549618320610687,
+            "f1-score": 0.602510460251046,
+            "support": 131.0
+          },
+          "accuracy": 0.7374213836477987,
+          "macro avg": {
+            "precision": 0.7115581098339718,
+            "recall": 0.6902997729744959,
+            "f1-score": 0.6937026546719661,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.7255268199233715,
+            "recall": 0.7374213836477987,
+            "f1-score": 0.7238161764724053,
+            "support": 636.0
+          }
+        }
+      },
+      "Random Forest Classifier": {
+        "accuracy": 0.7547,
+        "precision_macro": 0.7102,
+        "recall_macro": 0.6988,
+        "f1_macro": 0.7019,
+        "f1_weighted": 0.7466,
+        "confusion_matrix": [
+          [
+            274,
+            9,
+            0
+          ],
+          [
+            37,
+            142,
+            43
+          ],
+          [
+            0,
+            67,
+            64
+          ]
+        ],
+        "report": {
+          "Healthy": {
+            "precision": 0.8810289389067524,
+            "recall": 0.9681978798586572,
+            "f1-score": 0.9225589225589226,
+            "support": 283.0
+          },
+          "Moderate": {
+            "precision": 0.6513761467889908,
+            "recall": 0.6396396396396397,
+            "f1-score": 0.6454545454545455,
+            "support": 222.0
+          },
+          "Critical": {
+            "precision": 0.5981308411214953,
+            "recall": 0.48854961832061067,
+            "f1-score": 0.5378151260504201,
+            "support": 131.0
+          },
+          "accuracy": 0.7547169811320755,
+          "macro avg": {
+            "precision": 0.7101786422724129,
+            "recall": 0.6987957126063025,
+            "f1-score": 0.7019428646879627,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.74259722403252,
+            "recall": 0.7547169811320755,
+            "f1-score": 0.7465862668045429,
+            "support": 636.0
+          }
+        }
+      }
+    }
+  },
+  "feature_importances": {
+    "soh": [
+      {
+        "feature": "chg_cv_duration_s_roll5_mean",
+        "importance": 0.57821
+      },
+      {
+        "feature": "chg_current_mean",
+        "importance": 0.20822
+      },
+      {
+        "feature": "chg_cc_duration_s",
+        "importance": 0.05009
+      },
+      {
+        "feature": "dis_voltage_slope_300s",
+        "importance": 0.0376
+      },
+      {
+        "feature": "dis_current_mean",
+        "importance": 0.02402
+      },
+      {
+        "feature": "dis_current_std",
+        "importance": 0.0234
+      },
+      {
+        "feature": "dis_voltage_drop_60s_roll5_mean",
+        "importance": 0.0164
+      },
+      {
+        "feature": "chg_cc_ratio_roll5_mean",
+        "importance": 0.01619
+      },
+      {
+        "feature": "dis_voltage_drop_60s",
+        "importance": 0.01232
+      },
+      {
+        "feature": "dis_voltage_mean_roll5_mean",
+        "importance": 0.01116
+      },
+      {
+        "feature": "dis_temp_slope_300s_roll5_mean",
+        "importance": 0.00551
+      },
+      {
+        "feature": "dis_temp_slope_300s",
+        "importance": 0.00236
+      },
+      {
+        "feature": "chg_cc_ratio",
+        "importance": 0.00185
+      },
+      {
+        "feature": "chg_duration_s",
+        "importance": 0.00153
+      },
+      {
+        "feature": "chg_voltage_mean",
+        "importance": 0.00115
+      },
+      {
+        "feature": "dis_temp_slope_300s_roll5_std",
+        "importance": 0.00106
+      },
+      {
+        "feature": "dis_voltage_mean",
+        "importance": 0.00098
+      },
+      {
+        "feature": "chg_cv_duration_s_roll5_std",
+        "importance": 0.0009
+      },
+      {
+        "feature": "dis_temp_max_roll5_mean",
+        "importance": 0.00079
+      },
+      {
+        "feature": "dis_temp_std",
+        "importance": 0.00071
+      },
+      {
+        "feature": "chg_temp_max",
+        "importance": 0.0007
+      },
+      {
+        "feature": "dis_voltage_drop_60s_roll5_std",
+        "importance": 0.00056
+      },
+      {
+        "feature": "dis_temp_max_roll5_std",
+        "importance": 0.00051
+      },
+      {
+        "feature": "dis_voltage_std",
+        "importance": 0.00046
+      },
+      {
+        "feature": "dis_voltage_min",
+        "importance": 0.00039
+      },
+      {
+        "feature": "dis_voltage_mean_roll5_std",
+        "importance": 0.00034
+      },
+      {
+        "feature": "chg_cc_ratio_roll5_std",
+        "importance": 0.00032
+      },
+      {
+        "feature": "dis_temp_mean",
+        "importance": 0.0003
+      },
+      {
+        "feature": "dis_temp_rise",
+        "importance": 0.00024
+      },
+      {
+        "feature": "dis_voltage_drop_60s_delta5",
+        "importance": 0.00023
+      },
+      {
+        "feature": "chg_temp_mean",
+        "importance": 0.0002
+      },
+      {
+        "feature": "dis_temp_slope_300s_delta5",
+        "importance": 0.00018
+      },
+      {
+        "feature": "dis_voltage_mean_delta5",
+        "importance": 0.00017
+      },
+      {
+        "feature": "dis_voltage_max",
+        "importance": 0.00017
+      },
+      {
+        "feature": "chg_cv_duration_s_delta5",
+        "importance": 0.00015
+      },
+      {
+        "feature": "chg_cv_duration_s",
+        "importance": 0.00015
+      },
+      {
+        "feature": "dis_temp_max_delta5",
+        "importance": 0.00015
+      },
+      {
+        "feature": "chg_cc_ratio_delta5",
+        "importance": 0.00013
+      },
+      {
+        "feature": "chg_temp_rise",
+        "importance": 0.00012
+      },
+      {
+        "feature": "dis_temp_max",
+        "importance": 0.00011
+      }
+    ],
+    "rul": [
+      {
+        "feature": "chg_cv_duration_s_roll5_mean",
+        "importance": 0.41152
+      },
+      {
+        "feature": "chg_current_mean",
+        "importance": 0.31324
+      },
+      {
+        "feature": "chg_cc_duration_s",
+        "importance": 0.09128
+      },
+      {
+        "feature": "dis_voltage_slope_300s",
+        "importance": 0.04384
+      },
+      {
+        "feature": "dis_voltage_mean",
+        "importance": 0.02422
+      },
+      {
+        "feature": "dis_voltage_drop_60s_roll5_mean",
+        "importance": 0.02095
+      },
+      {
+        "feature": "dis_voltage_mean_roll5_mean",
+        "importance": 0.01743
+      },
+      {
+        "feature": "dis_current_mean",
+        "importance": 0.01508
+      },
+      {
+        "feature": "dis_current_std",
+        "importance": 0.00876
+      },
+      {
+        "feature": "dis_temp_slope_300s_roll5_mean",
+        "importance": 0.00637
+      },
+      {
+        "feature": "dis_voltage_drop_60s",
+        "importance": 0.00611
+      },
+      {
+        "feature": "chg_voltage_mean",
+        "importance": 0.00607
+      },
+      {
+        "feature": "chg_cc_ratio_roll5_mean",
+        "importance": 0.00529
+      },
+      {
+        "feature": "dis_temp_max_roll5_mean",
+        "importance": 0.00497
+      },
+      {
+        "feature": "chg_temp_max",
+        "importance": 0.00344
+      },
+      {
+        "feature": "chg_duration_s",
+        "importance": 0.00344
+      },
+      {
+        "feature": "chg_cv_duration_s_roll5_std",
+        "importance": 0.00293
+      },
+      {
+        "feature": "dis_temp_mean",
+        "importance": 0.00262
+      },
+      {
+        "feature": "chg_cc_ratio",
+        "importance": 0.00158
+      },
+      {
+        "feature": "dis_temp_slope_300s_roll5_std",
+        "importance": 0.00127
+      },
+      {
+        "feature": "dis_voltage_drop_60s_roll5_std",
+        "importance": 0.00113
+      },
+      {
+        "feature": "dis_temp_max",
+        "importance": 0.00108
+      },
+      {
+        "feature": "chg_cc_ratio_roll5_std",
+        "importance": 0.00075
+      },
+      {
+        "feature": "dis_voltage_mean_roll5_std",
+        "importance": 0.00068
+      },
+      {
+        "feature": "dis_voltage_drop_60s_delta5",
+        "importance": 0.00062
+      },
+      {
+        "feature": "chg_temp_mean",
+        "importance": 0.00062
+      },
+      {
+        "feature": "dis_temp_max_roll5_std",
+        "importance": 0.00053
+      },
+      {
+        "feature": "dis_temp_slope_300s",
+        "importance": 0.00052
+      },
+      {
+        "feature": "dis_voltage_max",
+        "importance": 0.00049
+      },
+      {
+        "feature": "dis_temp_rise",
+        "importance": 0.00044
+      },
+      {
+        "feature": "chg_cv_duration_s",
+        "importance": 0.00043
+      },
+      {
+        "feature": "chg_temp_rise",
+        "importance": 0.00042
+      },
+      {
+        "feature": "dis_temp_std",
+        "importance": 0.00034
+      },
+      {
+        "feature": "chg_cc_ratio_delta5",
+        "importance": 0.00027
+      },
+      {
+        "feature": "chg_cv_duration_s_delta5",
+        "importance": 0.00025
+      },
+      {
+        "feature": "dis_voltage_mean_delta5",
+        "importance": 0.00025
+      },
+      {
+        "feature": "dis_temp_slope_300s_delta5",
+        "importance": 0.00024
+      },
+      {
+        "feature": "dis_temp_max_delta5",
+        "importance": 0.00023
+      },
+      {
+        "feature": "dis_voltage_std",
+        "importance": 0.00015
+      },
+      {
+        "feature": "dis_voltage_min",
+        "importance": 0.00015
+      }
+    ],
+    "risk": [
+      {
+        "feature": "chg_current_mean",
+        "importance": 0.13152
+      },
+      {
+        "feature": "chg_cc_duration_s",
+        "importance": 0.08515
+      },
+      {
+        "feature": "chg_cc_ratio",
+        "importance": 0.08359
+      },
+      {
+        "feature": "dis_voltage_drop_60s",
+        "importance": 0.07855
+      },
+      {
+        "feature": "chg_cv_duration_s_roll5_mean",
+        "importance": 0.07425
+      },
+      {
+        "feature": "dis_voltage_mean",
+        "importance": 0.06061
+      },
+      {
+        "feature": "dis_voltage_slope_300s",
+        "importance": 0.05398
+      },
+      {
+        "feature": "dis_voltage_drop_60s_roll5_mean",
+        "importance": 0.05132
+      },
+      {
+        "feature": "dis_temp_slope_300s_roll5_mean",
+        "importance": 0.04679
+      },
+      {
+        "feature": "dis_current_std",
+        "importance": 0.04513
+      },
+      {
+        "feature": "chg_cc_ratio_roll5_mean",
+        "importance": 0.04382
+      },
+      {
+        "feature": "chg_voltage_mean",
+        "importance": 0.04061
+      },
+      {
+        "feature": "dis_current_mean",
+        "importance": 0.03775
+      },
+      {
+        "feature": "dis_temp_slope_300s",
+        "importance": 0.0354
+      },
+      {
+        "feature": "dis_voltage_mean_roll5_mean",
+        "importance": 0.0326
+      },
+      {
+        "feature": "chg_cv_duration_s",
+        "importance": 0.01918
+      },
+      {
+        "feature": "dis_temp_std",
+        "importance": 0.0178
+      },
+      {
+        "feature": "dis_temp_max_roll5_mean",
+        "importance": 0.00843
+      },
+      {
+        "feature": "dis_temp_max",
+        "importance": 0.00681
+      },
+      {
+        "feature": "dis_temp_rise",
+        "importance": 0.00526
+      },
+      {
+        "feature": "dis_temp_mean",
+        "importance": 0.00476
+      },
+      {
+        "feature": "dis_voltage_max",
+        "importance": 0.0045
+      },
+      {
+        "feature": "chg_temp_max",
+        "importance": 0.0044
+      },
+      {
+        "feature": "chg_duration_s",
+        "importance": 0.00415
+      },
+      {
+        "feature": "dis_voltage_std",
+        "importance": 0.00268
+      },
+      {
+        "feature": "chg_temp_rise",
+        "importance": 0.00263
+      },
+      {
+        "feature": "chg_cv_duration_s_roll5_std",
+        "importance": 0.00231
+      },
+      {
+        "feature": "dis_voltage_mean_roll5_std",
+        "importance": 0.00217
+      },
+      {
+        "feature": "dis_voltage_min",
+        "importance": 0.00198
+      },
+      {
+        "feature": "dis_voltage_mean_delta5",
+        "importance": 0.00198
+      },
+      {
+        "feature": "chg_cc_ratio_roll5_std",
+        "importance": 0.00171
+      },
+      {
+        "feature": "chg_cc_ratio_delta5",
+        "importance": 0.00123
+      },
+      {
+        "feature": "chg_cv_duration_s_delta5",
+        "importance": 0.00107
+      },
+      {
+        "feature": "dis_temp_max_delta5",
+        "importance": 0.00105
+      },
+      {
+        "feature": "dis_temp_slope_300s_roll5_std",
+        "importance": 0.00098
+      },
+      {
+        "feature": "chg_temp_mean",
+        "importance": 0.00095
+      },
+      {
+        "feature": "dis_voltage_drop_60s_delta5",
+        "importance": 0.00077
+      },
+      {
+        "feature": "dis_temp_slope_300s_delta5",
+        "importance": 0.00075
+      },
+      {
+        "feature": "dis_temp_max_roll5_std",
+        "importance": 0.00071
+      },
+      {
+        "feature": "dis_voltage_drop_60s_roll5_std",
+        "importance": 0.00069
+      }
+    ]
+  },
+  "model_parameters": {
+    "soh": {
+      "Linear Regression": "{'copy_X': True, 'fit_intercept': True, 'n_jobs': None, 'positive': False, 'tol': 1e-06}",
+      "Decision Tree Regressor": "{'ccp_alpha': 0.0, 'criterion': 'squared_error', 'max_depth': 6, 'max_features': None, 'max_leaf_nodes': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 4, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'random_state': 42, 'splitter': 'best'}",
+      "Random Forest Regressor": "{'bootstrap': True, 'ccp_alpha': 0.0, 'criterion': 'squared_error', 'max_depth': 8, 'max_features': 1.0, 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 3, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 200, 'n_jobs': None, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}"
+    },
+    "rul": {
+      "Linear Regression": "{'copy_X': True, 'fit_intercept': True, 'n_jobs': None, 'positive': False, 'tol': 1e-06}",
+      "Decision Tree Regressor": "{'ccp_alpha': 0.0, 'criterion': 'squared_error', 'max_depth': 6, 'max_features': None, 'max_leaf_nodes': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 4, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'random_state': 42, 'splitter': 'best'}",
+      "Random Forest Regressor": "{'bootstrap': True, 'ccp_alpha': 0.0, 'criterion': 'squared_error', 'max_depth': 8, 'max_features': 1.0, 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 3, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 200, 'n_jobs': None, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}"
+    },
+    "risk": {
+      "Logistic Regression": "{'C': 1.0, 'class_weight': None, 'dual': False, 'fit_intercept': True, 'intercept_scaling': 1, 'l1_ratio': None, 'max_iter': 2000, 'multi_class': 'deprecated', 'n_jobs': None, 'penalty': 'l2', 'random_state': 42, 'solver': 'lbfgs', 'tol': 0.0001, 'verbose': 0, 'warm_start': False}",
+      "Decision Tree Classifier": "{'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'gini', 'max_depth': 5, 'max_features': None, 'max_leaf_nodes': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 4, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'random_state': 42, 'splitter': 'best'}",
+      "Random Forest Classifier": "{'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'gini', 'max_depth': 8, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 3, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 200, 'n_jobs': None, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}"
+    }
+  },
+  "evaluation_charts": [
+    "13_actual_vs_predicted_soh.png",
+    "14_actual_vs_predicted_rul.png",
+    "15_confusion_matrix.png",
+    "16_feature_importance.png",
+    "17_regression_model_comparison.png",
+    "18_classification_model_comparison.png"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "raw_total_operations": 7565,
+  "raw_unique_batteries": 34,
+  "raw_charge_cycles": 2815,
+  "raw_discharge_cycles": 2794,
+  "raw_impedance_records": 1956,
+  "missing_capacity_count": 25,
+  "zero_capacity_count": 19,
+  "nonfinite_charge_cycles": 25,
+  "aborted_charge_cycles": 37,
+  "duplicate_operations": 0,
+  "duplicate_paired_cycles": 0,
+  "cleaned_valid_discharges_all_cells": 2750,
+  "cleaned_benchmark_cycles": 636,
+  "benchmark_missing_charge_links": 0,
+  "benchmark_capacity_iqr_outliers": 0,
+  "benchmark_temp_iqr_outliers": 0
+}

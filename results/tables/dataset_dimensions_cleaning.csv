@@ -1,0 +1,4 @@
+Stage,Rows,Columns,Missing_Capacity,Duplicates
+Initial Raw Operations (34 cells),7565,41,25,0
+All Valid Discharges (34 cells),2750,33,0,0
+"Clean Benchmark Cohort (4 cells, 24C 2A)",636,33,0,0

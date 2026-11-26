@@ -1,0 +1,4 @@
+Model,Train_R2,MAE,MSE,RMSE,MAPE_pct,R2
+Linear Regression,0.9958,0.6982,0.7218,0.8496,1.055,0.9582
+Decision Tree Regressor,0.9913,2.8275,11.9074,3.4507,4.375,0.3104
+Random Forest Regressor,0.9951,2.5521,10.1042,3.1787,3.963,0.4148
