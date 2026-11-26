@@ -16,7 +16,7 @@ EVIntelligence/
 │   ├── graphs/                     # 11 consolidated notebook figures (fig01..fig11)
 │   ├── tables/                     # EDA, comparison, feature importance & error tables
 │   └── metrics/                    # notebook_summary_metrics.json
-├── screenshots/                    # Streamlit application screenshots (pending local capture if empty)
+├── screenshots/                    # 7 live Streamlit application screenshots
 ├── reports/
 │   └── EV_Battery_Health_Prediction_Final_Report.pdf   # Consolidated 12-chapter PDF report
 ├── src/                            # Modular data cleaning, ML & PDF generation helpers
