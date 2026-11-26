@@ -44,7 +44,5 @@ python -m src.build_consolidated_pdf
 
 ## Repository & Colab Links
 
-- **GitHub Repository:** `[Pending upload — push this project folder and insert your repository URL here]`
-- **Google Colab Notebook:** `[Pending upload — upload notebooks/EV_Battery_Health_Prediction.ipynb to Google Colab and insert share link here]`
-
-*(Note: No GitHub/Colab links are claimed as live until uploaded by the user.)*
+- **GitHub Repository:** https://github.com/guptaansh97100/EV-Battery-Health-Prediction
+- **Google Colab Notebook:** https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb
