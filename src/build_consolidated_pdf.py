@@ -580,7 +580,8 @@ def build_consolidated_pdf() -> None:
         f"Pandas {pd.__version__}, Streamlit {streamlit.__version__}.<br/>"
         "<b>GitHub Repository:</b> <link href='https://github.com/guptaansh97100/EV-Battery-Health-Prediction'>https://github.com/guptaansh97100/EV-Battery-Health-Prediction</link><br/>"
         "<b>Google Colab Notebook:</b> <link href='https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb'>https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb</link><br/>"
-        "<b>Dataset Source:</b> https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip<br/>"
+        "<b>Dataset Source (Official NASA):</b> <link href='https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip'>https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip</link><br/>"
+        "<b>Dataset Mirror (Kaggle):</b> <link href='https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset'>https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset</link><br/>"
         "<b>Reproduction Commands:</b><br/>"
         "1. <font name='Courier'>pip install -r requirements.txt</font><br/>"
         "2. <font name='Courier'>python -m src.build_main_notebook</font> (executes notebook & exports models/graphs/tables)<br/>"
@@ -612,6 +613,7 @@ def build_consolidated_pdf() -> None:
         "[4] F. Pedregosa et al., 'Scikit-learn: Machine Learning in Python,' Journal of Machine Learning Research, vol. 12, pp. 2825-2830, 2011.",
         "[5] W. McKinney, 'Data Structures for Statistical Computing in Python,' Proceedings of the 9th Python in Science Conference, pp. 56-61, 2010.",
         "[6] Streamlit Inc., 'Streamlit Documentation,' Available: https://docs.streamlit.io/",
+        "[7] P. Fleith, 'NASA Battery Dataset (Kaggle Mirror),' Available: https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset",
     ]
     for rf in refs:
         story.append(Paragraph(rf, body))

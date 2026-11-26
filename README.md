@@ -46,3 +46,5 @@ python -m src.build_consolidated_pdf
 
 - **GitHub Repository:** https://github.com/guptaansh97100/EV-Battery-Health-Prediction
 - **Google Colab Notebook:** https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb
+- **Official NASA Dataset:** https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip
+- **Kaggle Mirror:** https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset
