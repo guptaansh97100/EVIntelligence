@@ -578,8 +578,8 @@ def build_consolidated_pdf() -> None:
     story.append(Paragraph(
         f"<b>Environment Verified:</b> Python {sys.version.split()[0]}, Scikit-learn {sklearn.__version__}, "
         f"Pandas {pd.__version__}, Streamlit {streamlit.__version__}.<br/>"
-        "<b>GitHub Repository:</b> https://github.com/guptaansh97100/EV-Battery-Health-Prediction<br/>"
-        "<b>Google Colab Notebook:</b> https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb<br/>"
+        "<b>GitHub Repository:</b> <link href='https://github.com/guptaansh97100/EV-Battery-Health-Prediction'>https://github.com/guptaansh97100/EV-Battery-Health-Prediction</link><br/>"
+        "<b>Google Colab Notebook:</b> <link href='https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb'>https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb</link><br/>"
         "<b>Dataset Source:</b> https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip<br/>"
         "<b>Reproduction Commands:</b><br/>"
         "1. <font name='Courier'>pip install -r requirements.txt</font><br/>"

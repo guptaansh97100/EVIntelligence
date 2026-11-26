@@ -170,6 +170,8 @@ def build_master_pdf() -> None:
             ["Part 4: Full Code Walkthrough", "Verbatim code + line-by-line explanations for data_cleaning, preprocessing, features, targets, models, app.py, & tests"],
             ["Part 5: Results & App Walkthrough", "Verified out-of-sample metrics, residual error analysis, and all 7 live Streamlit screenshots"],
             ["Part 6: 230 Viva Questions & Answers", "10 themed categories covering tricky, twisted, conceptual, mathematical, and code-level viva questions"],
+            ["Author & Repository", "Ansh Gupta (ansh.gupta_cs25@gla.ac.in) | https://github.com/guptaansh97100/EV-Battery-Health-Prediction"],
+            ["Google Colab Notebook", "https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb"],
         ],
         [2.0 * inch, 4.7 * inch],
     ))
