@@ -578,8 +578,8 @@ def build_consolidated_pdf() -> None:
     story.append(Paragraph(
         f"<b>Environment Verified:</b> Python {sys.version.split()[0]}, Scikit-learn {sklearn.__version__}, "
         f"Pandas {pd.__version__}, Streamlit {streamlit.__version__}.<br/>"
-        "<b>GitHub Repository:</b> <link href='https://github.com/guptaansh97100/EV-Battery-Health-Prediction'>https://github.com/guptaansh97100/EV-Battery-Health-Prediction</link><br/>"
-        "<b>Google Colab Notebook:</b> <link href='https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb'>https://colab.research.google.com/github/guptaansh97100/EV-Battery-Health-Prediction/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb</link><br/>"
+        "<b>GitHub Repository:</b> <link href='https://github.com/guptaansh97100/EVIntelligence'>https://github.com/guptaansh97100/EVIntelligence</link><br/>"
+        "<b>Google Colab Notebook:</b> <link href='https://colab.research.google.com/github/guptaansh97100/EVIntelligence/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb'>https://colab.research.google.com/github/guptaansh97100/EVIntelligence/blob/main/notebooks/EV_Battery_Health_Prediction.ipynb</link><br/>"
         "<b>Dataset Source (Official NASA):</b> <link href='https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip'>https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip</link><br/>"
         "<b>Dataset Mirror (Kaggle):</b> <link href='https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset'>https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset</link><br/>"
         "<b>Reproduction Commands:</b><br/>"
